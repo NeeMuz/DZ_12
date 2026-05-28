@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <span>Мой профиль</span>
+    <div id="ws-status" class="ws-indicator"></div>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<script>
+    let socket = new WebSocket("ws://" + window.location.host + "/ws/notifications/");
+    socket.onopen = () => document.getElementById("ws-status").classList.add("online");
+    socket.onclose = () => document.getElementById("ws-status").classList.remove("online");
+</script>
+
+</body>
+</html>

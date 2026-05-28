@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="
+    width: 500px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+">
+    <h2>Профиль пользователя</h2>
+
+    <p><b>Имя:</b> {{ user.first_name }}</p>
+    <p><b>Фамилия:</b> {{ user.last_name }}</p>
+    <p><b>Email:</b> {{ user.email }}</p>
+
+    <hr>
+
+    <h3>Ваши статьи</h3>
+
+    {% for article in articles %}
+        <div style="
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        ">
+            <h4>{{ article.title }}</h4>
+            <p>{{ article.content }}</p>
+            <small>{{ article.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>У вас нет статей.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
